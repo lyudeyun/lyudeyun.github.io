@@ -1,0 +1,142 @@
+<svg id="figStory" viewBox="0 0 680 202" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="figStoryTitle">
+  <title id="figStoryTitle">Top view of a two-lane road. The ego vehicle, driven by a DNN controller, stays in its lane and collides with a stopped car (1). The collision is traced back to a faulty decision a few steps earlier and to the responsible component of the DNN controller (2). The repaired controller changes lane in time to pass the stopped car (3). When a new hazard appears ahead in the upper lane, a runtime enforcer intervenes and guides the vehicle to a safe fallback in the clear lower lane (4).</title>
+  <defs>
+    <g id="figNet">
+      <rect class="fig-net-panel" x="-32" y="-27" width="64" height="54" rx="12" />
+      <g class="fig-net-edge">
+        <line x1="-20" y1="-13" x2="0" y2="-18" /><line x1="-20" y1="-13" x2="0" y2="-6" /><line x1="-20" y1="-13" x2="0" y2="6" /><line x1="-20" y1="-13" x2="0" y2="18" /><line x1="-20" y1="0" x2="0" y2="-18" /><line x1="-20" y1="0" x2="0" y2="-6" /><line x1="-20" y1="0" x2="0" y2="6" /><line x1="-20" y1="0" x2="0" y2="18" /><line x1="-20" y1="13" x2="0" y2="-18" /><line x1="-20" y1="13" x2="0" y2="-6" /><line x1="-20" y1="13" x2="0" y2="6" /><line x1="-20" y1="13" x2="0" y2="18" />
+        <line x1="0" y1="-18" x2="20" y2="-7" /><line x1="0" y1="-18" x2="20" y2="7" /><line x1="0" y1="-6" x2="20" y2="-7" /><line x1="0" y1="-6" x2="20" y2="7" /><line x1="0" y1="6" x2="20" y2="-7" /><line x1="0" y1="6" x2="20" y2="7" /><line x1="0" y1="18" x2="20" y2="-7" /><line x1="0" y1="18" x2="20" y2="7" />
+      </g>
+      <line class="fig-net-hl" x1="-20" y1="0" x2="0" y2="-6" />
+      <g class="fig-net-node"><circle cx="-20" cy="-13" r="3.2" /><circle cx="-20" cy="0" r="3.2" /><circle cx="-20" cy="13" r="3.2" /><circle cx="0" cy="-18" r="3.2" /><circle cx="0" cy="-6" r="3.2" /><circle cx="0" cy="6" r="3.2" /><circle cx="0" cy="18" r="3.2" /><circle cx="20" cy="-7" r="3.2" /><circle cx="20" cy="7" r="3.2" /></g>
+    </g>
+    <g id="figShield">
+      <rect class="fig-net-panel" x="-30" y="-27" width="60" height="54" rx="12" />
+      <path class="fig-shield-icon" d="M0 -16 L13 -11 V-1 C13 8 7.5 14 0 17 C-7.5 14 -13 8 -13 -1 V-11 Z" />
+      <path class="fig-shield-check" d="M-5 0.5 L-1.5 4 L5.5 -4" />
+    </g>
+    <marker id="figArrowExplain" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" class="fig-explain-head" />
+    </marker>
+    <marker id="figArrowFix" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" class="fig-fix-head" />
+    </marker>
+    <marker id="figArrowEnf" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" class="fig-enf-head" />
+    </marker>
+    <!-- Masks for clean draw-in of dashed arrows without shifting dashes -->
+    <mask id="maskExplainCurve" maskUnits="userSpaceOnUse" x="0" y="0" width="680" height="202">
+      <path id="figExplainCurveMask" d="M339 168 C295 198, 224 198, 184 149" fill="none" stroke="#fff" stroke-width="16" stroke-linecap="round" />
+    </mask>
+    <mask id="maskExplainUp" maskUnits="userSpaceOnUse" x="0" y="0" width="680" height="202">
+      <path id="figExplainUpMask" d="M180 133 L180 67" fill="none" stroke="#fff" stroke-width="16" stroke-linecap="round" />
+    </mask>
+    <mask id="maskLinkFix" maskUnits="userSpaceOnUse" x="0" y="0" width="680" height="202">
+      <path id="figLinkFixMask" d="M416 63 L416 87" fill="none" stroke="#fff" stroke-width="16" stroke-linecap="round" />
+    </mask>
+    <mask id="maskLinkEnf" maskUnits="userSpaceOnUse" x="0" y="0" width="680" height="202">
+      <path id="figLinkEnfMask" d="M518 63 L518 92" fill="none" stroke="#fff" stroke-width="16" stroke-linecap="round" />
+    </mask>
+  </defs>
+
+  <!-- lane markings & persistent anchors -->
+  <g class="fig-base">
+    <line class="fig-lane-edge" x1="0" y1="80" x2="680" y2="80" />
+    <line class="fig-lane-mid" x1="0" y1="120" x2="680" y2="120" />
+    <line class="fig-lane-edge" x1="0" y1="160" x2="680" y2="160" />
+    <rect class="fig-ego" id="figEgoStart" x="22" y="131" width="34" height="18" rx="4" />
+    <rect class="fig-obstacle" x="352" y="131" width="34" height="18" rx="4" />
+    <text class="fig-text fig-text-ego" x="39" y="176" text-anchor="middle">Ego car</text>
+    <text class="fig-text" x="394" y="144" text-anchor="start">Stopped car</text>
+  </g>
+
+  <!-- Stage 1: Find (bad trajectory + collision) -->
+  <g class="fig-stage fig-stage-1">
+    <path id="figBadPath" class="fig-traj" d="M56 140 L316 140" fill="none" />
+    <g id="figBadDots">
+      <circle class="fig-step" cx="80" cy="140" r="2.2" data-x="80" />
+      <circle class="fig-step" cx="114" cy="140" r="2.2" data-x="114" />
+      <circle class="fig-step" cx="148" cy="140" r="2.2" data-x="148" />
+      <circle class="fig-step" cx="214" cy="140" r="2.2" data-x="214" />
+      <circle class="fig-step" cx="248" cy="140" r="2.2" data-x="248" />
+      <circle class="fig-step" cx="282" cy="140" r="2.2" data-x="282" />
+    </g>
+    <g id="figCollision">
+      <rect class="fig-pulse-bad" id="figPulseBad" x="320" y="129" width="38" height="22" rx="6" />
+      <rect class="fig-footprint-bad" x="322" y="131" width="34" height="18" rx="4" />
+      <text class="fig-on fig-on-bad" x="338" y="145" text-anchor="middle">1</text>
+      <text class="fig-text fig-text-bad" x="350" y="176" text-anchor="start">Collision</text>
+    </g>
+    <g id="figCarBad" class="fig-car" opacity="0">
+      <rect class="fig-ego" x="-17" y="-9" width="34" height="18" rx="4" />
+    </g>
+  </g>
+
+  <!-- Stage 2: Explain (trace back from collision to faulty decision and DNN controller) -->
+  <g class="fig-stage fig-stage-2">
+    <g id="figNetBadWrap">
+      <text class="fig-text" x="140" y="39" text-anchor="end">DNN controller</text>
+      <use href="#figNet" class="fig-net-bad" transform="translate(180 35)" />
+    </g>
+    <path class="fig-explain" d="M339 168 C295 198, 224 198, 184 149" marker-end="url(#figArrowExplain)" mask="url(#maskExplainCurve)" />
+    <path class="fig-explain" d="M180 133 L180 67" marker-end="url(#figArrowExplain)" mask="url(#maskExplainUp)" />
+    <circle id="figDecisionPulse" class="fig-pulse-explain" cx="180" cy="140" r="5" />
+    <circle id="figDecision" class="fig-decision" cx="180" cy="140" r="5" />
+    <text id="figNum2" class="fig-on fig-on-explain" x="262" y="193" text-anchor="middle">2</text>
+  </g>
+
+  <!-- Stage 3: Fix (repaired controller + safe lane-change trajectory) -->
+  <g class="fig-stage fig-stage-3">
+    <g id="figNetFixWrap">
+      <text class="fig-text fig-text-fix" x="376" y="39" text-anchor="end">Repaired</text>
+      <use href="#figNet" class="fig-net-fixed" transform="translate(416 35)" />
+    </g>
+    <path id="figFixPath" class="fig-traj-fix" d="M180 140 C210 140, 228 126, 252 114 S284 100, 314 100 L415 100" />
+    <g id="figFixDots">
+      <circle class="fig-step-fix" cx="216" cy="133" r="2.2" data-t="0.15" />
+      <circle class="fig-step-fix" cx="252" cy="114" r="2.2" data-t="0.32" />
+      <circle class="fig-step-fix" cx="290" cy="101" r="2.2" data-t="0.49" />
+      <circle class="fig-step-fix" cx="328" cy="100" r="2.2" data-t="0.64" />
+      <circle class="fig-step-fix" cx="366" cy="100" r="2.2" data-t="0.79" />
+    </g>
+    <g id="figFixGoal">
+      <rect class="fig-footprint-fix" x="398" y="91" width="34" height="18" rx="4" />
+    </g>
+    <path class="fig-link-fix" d="M416 63 L416 87" marker-end="url(#figArrowFix)" mask="url(#maskLinkFix)" />
+    <text id="figNum3" class="fig-on fig-on-fix" x="338" y="105" text-anchor="middle">3</text>
+    <g id="figCarFix" class="fig-car" opacity="0">
+      <rect class="fig-car-fix-body" x="-17" y="-9" width="34" height="18" rx="4" />
+    </g>
+  </g>
+
+  <!-- Stage 4: Enforce (runtime enforcer detects new hazard & guides to safe fallback) -->
+  <g class="fig-stage fig-stage-4">
+    <g id="figEnfWrap">
+      <use href="#figShield" transform="translate(518 35)" />
+      <text class="fig-text fig-text-enf" x="556" y="32" text-anchor="start">Runtime</text>
+      <text class="fig-text fig-text-enf" x="556" y="46" text-anchor="start">enforcer</text>
+    </g>
+    <g id="figHazard">
+      <rect class="fig-hazard" x="614" y="91" width="34" height="18" rx="4" />
+      <text class="fig-text fig-text-hazard" x="631" y="73" text-anchor="middle">New hazard</text>
+      <line class="fig-blocked" x1="524" y1="100" x2="609" y2="100" />
+    </g>
+    <path id="figEnfPath" class="fig-traj-enf" d="M432 100 L518 100 C546 100, 560 140, 592 140 L631 140" />
+    <g id="figEnfDots">
+      <circle class="fig-step-enf" cx="464" cy="100" r="2.2" data-t="0.15" />
+      <circle class="fig-step-enf" cx="492" cy="100" r="2.2" data-t="0.28" />
+      <circle class="fig-step-enf" cx="586" cy="139" r="2.2" data-t="0.78" />
+    </g>
+    <path class="fig-link-enf" d="M518 63 L518 92" marker-end="url(#figArrowEnf)" mask="url(#maskLinkEnf)" />
+    <circle id="figEnfPulse" class="fig-pulse-enf" cx="518" cy="100" r="4.5" />
+    <circle id="figEnfNode" class="fig-enf-node" cx="518" cy="100" r="4.5" />
+    <g id="figEnfGoal">
+      <rect class="fig-footprint-enf" x="614" y="131" width="34" height="18" rx="4" />
+      <text class="fig-text fig-text-enf" x="631" y="176" text-anchor="middle">Safe fallback</text>
+    </g>
+    <text id="figNum4" class="fig-on fig-on-enf" x="556" y="126" text-anchor="middle">4</text>
+    <g id="figCarEnf" class="fig-car" opacity="0">
+      <rect class="fig-car-enf-body" x="-17" y="-9" width="34" height="18" rx="4" />
+    </g>
+  </g>
+</svg>

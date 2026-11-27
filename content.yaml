@@ -1,0 +1,455 @@
+# =====================================================================
+#  Website content — this is the ONLY file you normally need to edit.
+#
+#  After editing:   python3 build.py        (regenerates index.html)
+#  Then:            git add -A && git commit -m "update" && git push
+#  GitHub Actions rebuilds and deploys automatically on every push.
+#
+#  Inline formatting inside any text field:
+#    [link text](https://url)      -> link
+#    **bold**                      -> bold
+#    raw HTML (e.g. <em>...</em>)  -> passed through as-is
+#  Your own name (see `me` below) is highlighted automatically in author lists.
+#  Lines starting with # are comments; use them to hide an item temporarily.
+#  Tip: wrap text in "double quotes" if it contains a colon followed by a space.
+# =====================================================================
+
+site:
+  url: https://lyudeyun.github.io/
+  description: "Deyun Lyu — Research Fellow at the National Institute of Informatics (NII), Tokyo. Research on quality assurance of AI-enabled cyber-physical systems, safe autonomous driving, SE4AI, and formal verification."
+  me: Deyun Lyu                     # highlighted in author lists
+  # visitor_map: vnMOjCgplqHH1aL7AheuoDrbQIvbWJbcJzzdhyB6sfY   # old public mapmyvisitors map; uncomment to show it again
+
+  # Invisible visitor tracking (nothing is shown on the page). View stats at https://statcounter.com
+  # From Statcounter: Project → Settings → "Reinstall code" → copy sc_project and sc_security.
+  statcounter:
+    project: 13372197
+    security: "9e9365d9"
+
+# ---------------------------------------------------------------------
+profile:
+  name: Deyun Lyu
+  role: Research Fellow
+  org: National Institute of Informatics
+  org_url: https://www.nii.ac.jp/
+  address:                          # one line per entry; add your room number as the first line if you like
+    - 2-1-2 Hitotsubashi, Chiyoda-ku
+    - Tokyo 101-8430, Japan
+  map_url: https://www.google.com/maps/search/?api=1&query=National+Institute+of+Informatics+Tokyo
+  status: On the 2026–27 job market
+  photo: photos/profile.jpg
+  photo_alt: Deyun Lyu at Nara, Japan
+  photo_caption: Nara, Japan · Nov 2025
+  email: lyudeyun@nii.ac.jp
+  cv: CV.pdf
+  scholar: https://scholar.google.com/citations?hl=en&user=8HQY-fQAAAAJ
+  dblp: https://dblp.org/pid/292/9181.html
+  orcid: https://orcid.org/0000-0003-3017-7977
+  github: https://github.com/lyudeyun
+  linkedin: https://www.linkedin.com/in/lyudeyun/
+
+# ---------------------------------------------------------------------
+about:
+  # The About section is a list of blocks, shown in order. Block types:
+  #   - lead: "..."          larger opening paragraph
+  #   - p: "..."             normal paragraph
+  #   - figures: [...]       side-by-side diagrams (SVG files in assets/)
+  #   - steps: [...]         numbered cards with icon, title, text, ref
+  blocks:
+    - lead: >-
+        I am a Research Fellow at the [National Institute of Informatics (NII)](https://www.nii.ac.jp/), Tokyo,
+        in Prof. [Fuyuki Ishikawa](https://research.nii.ac.jp/~f-ishikawa/)'s lab, where I currently work on
+        **software engineering for physical AI**, such as end-to-end autonomous driving systems (with
+        [Toyota](https://global.toyota/en/) and [JARI](https://www.jari.or.jp/en/)) and robots controlled by vision-language-action (VLA) models.
+        I received my PhD from [Kyushu University](https://www.kyushu-u.ac.jp/en/) in 2025, supervised by Prof.
+        [Jianjun Zhao](http://stap.ait.kyushu-u.ac.jp/~zhao/) and co-advised by Prof.
+        [Paolo Arcaini](https://group-mmm.org/~arcaini/) and Prof. [Zhenya Zhang](https://choshina.github.io/).
+    - lead: >-
+        Neural networks are increasingly <em>trusted</em> to drive cars and control robots.
+        My long-term goal is to make them as **trustworthy as the safety-critical systems we already rely on**,
+        such as aircraft and railways. Towards this goal, I work along four connected directions:
+    - figures:
+        - svg: assets/fig-story.svg
+          caption: "A faulty decision (2) leads to a collision (1); design-time repair changes lane in time (3), and runtime enforcement intervenes with a safe fallback when a new hazard appears (4)."
+    - steps:
+        - title: Find
+          text: "Falsify the system: search for inputs that violate its safety specification."
+          ref: "e.g., [FalsifAI](https://ieeexplore.ieee.org/abstract/document/9844247) (TSE 2023)"
+        - title: Explain
+          text: Localize the faulty components in the DNN controller that cause a violation.
+          ref: "e.g., [SpectAcle](https://dl.acm.org/doi/10.1145/3705307) (TOSEM 2025), [TACTICAL](https://www.sciencedirect.com/science/article/abs/pii/S0164121225001438) (JSS 2025)"
+        - title: Fix
+          text: Repair the DNN controller at design time so the system-level specification holds again.
+          ref: "e.g., [ContrRep](https://dl.acm.org/doi/10.1145/3638529.3654078) (GECCO 2024), [E2ERep](pubs/ISSRE2026.pdf) (ISSRE 2026)"
+        - title: Enforce
+          text: Monitor the DNN controller online and trigger a safe fallback at runtime—essential when behavior is learned rather than rule-based.
+          ref: "Ongoing · with [JARI](https://www.jari.or.jp/en/)"
+  # icon names: https://fontawesome.com/search?ic=free (use the "fa-..." name without the prefix)
+  interests:
+    - { icon: shield-halved,        text: Trustworthy Cyber-Physical Systems }
+    - { icon: road-circle-check,    text: Safe Autonomous Driving Systems }
+    - { icon: laptop-code,          text: SE4AI }
+    - { icon: square-root-variable, text: Formal Verification and Validation }
+  callout: >-
+    I am eager to exchange ideas and explore collaborations with researchers who share these interests.
+    I am also **seeking new research and career opportunities**.
+
+# ---------------------------------------------------------------------
+#  News — newest first. `new: true` shows the red NEW tag.
+#  `icon: trophy` (optional) adds a small icon.
+news_visible: 6        # how many items to show before "Show all"
+news:
+  - date: 2026-08-12
+    new: true
+    text: "“A Preliminary Evaluation of the Non-determinism of VLAs for Robotic Tasks” is accepted at **AISQ 2026** (co-located with ISSRE 2026). Congratulations to Antonin!"
+  - date: 2026-07-13
+    new: true
+    text: "“On the Effectiveness of Open-Loop DNN Repair in End-to-End Autonomous Driving Systems” is accepted at **ISSRE 2026** (in collaboration with Toyota)."
+  - date: 2025-12-22
+    text: "“ARCH-COMP25 Category Report: Falsification” is now available."
+  - date: 2025-12-02
+    text: "“Coordinating Speech with Touch Input and Visual Cues in Human–Robot Interaction: A Multimodal System Evaluated through Metamorphic Testing” is accepted at **HRI 2026**."
+  - date: 2025-11-25
+    text: Give an invited talk on my PhD dissertation at the IPSJ/SIGSE 221st Software Engineering Research Symposium.
+  - date: 2025-11-18
+    text: Give a presentation of our work SpectAcle at the Journal-First Track, **ASE 2025**.
+  - date: 2025-11-16
+    text: Give a presentation of our work ContrRep at the Hot-off-the-Press Track, **SSBSE 2025**.
+  - date: 2025-08-05
+    icon: trophy
+    text: Honored with the **2025 IPSJ SIG-SE Excellent Research Award** (2025年度情報処理学会ソフトウェア工学研究会卓越研究賞).
+  - date: 2025-06-27
+    text: "My PhD dissertation “Quality Assurance of AI-Enabled Cyber-Physical Systems” was selected for the 2025 IPSJ Doctoral Dissertation Recommendation."
+  - date: 2025-04-23
+    text: "“Fault Localization of AI-Enabled Cyber-Physical Systems by Exploiting Temporal Neuron Activation” is accepted at **JSS 2025**."
+  - date: 2025-04-15
+    text: Join NII as a Research Fellow.
+  - date: 2025-03-05
+    text: "“Automated Generation of Benchmarks for Falsification of STL Specifications” is accepted at **TCAD 2025**."
+  - date: 2024-11-03
+    text: "“SpectAcle: Fault Localisation of AI-Enabled CPS by Exploiting Sequences of DNN Controller Inferences” is accepted at **TOSEM 2024**."
+
+# ---------------------------------------------------------------------
+#  Publications — listed in this order within each group.
+#    type:   conference | journal | workshop | patent   (controls group + badge colour)
+#    badge:  short venue + year shown on the left, e.g. "ISSRE 2026"
+#    url:    where the title links to (optional; defaults to doi, then paper)
+#    status: e.g. "to appear" (optional)
+#    buttons (all optional): pdf, code, doi, paper, slides, poster, video
+#  Mark co-first authorship with † right after the name.
+publications:
+  # ---- Conference ----
+  - type: conference
+    badge: ISSRE 2026
+    title: On the Effectiveness of Open-Loop DNN Repair in End-to-End Autonomous Driving Systems
+    authors: Deyun Lyu, Paolo Arcaini, Zhenya Zhang, Masaaki Inoue, Nayuta Yanagisawa, Ryo Neyama, Shintaro Fukushima, Fuyuki Ishikawa
+    venue: The 37th IEEE International Symposium on Software Reliability Engineering (ISSRE 2026)
+    status: to appear
+    pdf: pubs/ISSRE2026.pdf
+    code: https://github.com/lyudeyun/E2ERep
+
+  - type: conference
+    badge: HRI 2026
+    title: "Coordinating Speech with Touch Input and Visual Cues in Human–Robot Interaction: A Multimodal System Evaluated through Metamorphic Testing"
+    authors: Massimo Donini, Paolo Arcaini, Michael Oliverio, Fuyuki Ishikawa, Alessandro Mazzei, Deyun Lyu, Cristina Gena
+    venue: The 21st Annual ACM/IEEE International Conference on Human-Robot Interaction (HRI 2026)
+    pdf: pubs/HRI2026.pdf
+
+  - type: conference
+    badge: GECCO 2024
+    title: Search-Based Repair of DNN Controllers of AI-Enabled Cyber-Physical Systems Guided by System-Level Specifications
+    authors: Deyun Lyu, Zhenya Zhang, Paolo Arcaini, Fuyuki Ishikawa, Thomas Laurent, Jianjun Zhao
+    venue: The Genetic and Evolutionary Computation Conference (GECCO 2024)
+    pdf: pubs/GECCO2024.pdf
+    code: https://github.com/lyudeyun/ContrRep
+    doi: https://dl.acm.org/doi/10.1145/3638529.3654078
+
+  - type: conference
+    badge: ICSE 2022
+    title: "When Cyber-Physical Systems Meet AI: A Benchmark, an Evaluation, and a Way Forward"
+    authors: Jiayang Song†, Deyun Lyu†, Zhenya Zhang, Zhijie Wang, Tianyi Zhang, Lei Ma
+    venue: The 44th International Conference on Software Engineering (ICSE-SEIP 2022), Software Engineering in Practice
+    doi: https://dl.acm.org/doi/10.1145/3510457.3513049
+
+  - type: conference
+    badge: CAV 2021
+    title: Effective Hybrid System Falsification Using Monte Carlo Tree Search Guided by QB-Robustness
+    authors: Zhenya Zhang, Deyun Lyu, Paolo Arcaini, Lei Ma, Ichiro Hasuo, Jianjun Zhao
+    venue: The 33rd International Conference on Computer-Aided Verification (CAV 2021)
+    # pdf: pubs/CAV2021.pdf
+    doi: https://link.springer.com/chapter/10.1007/978-3-030-81685-8_29
+
+  - type: conference
+    badge: NFM 2021
+    title: On the Effectiveness of Signal Rescaling in Hybrid System Falsification
+    authors: Zhenya Zhang, Deyun Lyu, Paolo Arcaini, Lei Ma, Ichiro Hasuo, Jianjun Zhao
+    venue: The 13th NASA Formal Methods Symposium (NFM 2021)
+    # pdf: pubs/NFM2021.pdf
+    code: https://github.com/choshina/FalSTAR-NFM
+    doi: https://link.springer.com/chapter/10.1007/978-3-030-76384-8_24
+
+  # ---- Journal ----
+  - type: journal
+    badge: JSS 2025
+    title: Fault Localization of AI-Enabled Cyber-Physical Systems by Exploiting Temporal Neuron Activation
+    authors: Deyun Lyu, Yi Li, Zhenya Zhang, Paolo Arcaini, Xiao-Yi Zhang, Fuyuki Ishikawa, Jianjun Zhao
+    venue: Journal of Systems and Software, 2025.
+    pdf: pubs/JSS2025.pdf
+    doi: https://www.sciencedirect.com/science/article/abs/pii/S0164121225001438
+
+  - type: journal
+    badge: TCAD 2025
+    title: Automated Generation of Benchmarks for Falsification of STL Specifications
+    authors: Yipei Yan, Deyun Lyu, Zhenya Zhang, Paolo Arcaini, Jianjun Zhao
+    venue: IEEE Transactions on Computer-Aided Design of Integrated Circuits and Systems, 2025.
+    doi: https://ieeexplore.ieee.org/document/10922764
+
+  - type: journal
+    badge: TOSEM 2025
+    title: "SpectAcle: Fault Localisation of AI-Enabled CPS by Exploiting Sequences of DNN Controller Inferences"
+    authors: Deyun Lyu, Zhenya Zhang, Paolo Arcaini, Xiao-Yi Zhang, Fuyuki Ishikawa, Jianjun Zhao
+    venue: ACM Transactions on Software Engineering and Methodology, 2025.
+    pdf: pubs/TOSEM2025.pdf
+    doi: https://dl.acm.org/doi/10.1145/3705307
+
+  - type: journal
+    badge: TSE 2023
+    title: "FalsifAI: Falsification of AI-Enabled Hybrid Control Systems Guided by Time-Aware Coverage Criteria"
+    authors: Zhenya Zhang, Deyun Lyu, Paolo Arcaini, Lei Ma, Ichiro Hasuo, Jianjun Zhao
+    venue: IEEE Transactions on Software Engineering, 2023.
+    doi: https://ieeexplore.ieee.org/abstract/document/9844247
+
+  - type: journal
+    badge: IET-ITS 2022
+    title: A Verification Framework for Behavioral Safety of Self-Driving Cars
+    authors: Huihui Wu, Deyun Lyu, Yanan Zhang, Gang Hou, Masahiko Watanabe, Jie Wang, Weiqiang Kong
+    venue: IET Intelligent Transport Systems, 2022.
+    pdf: pubs/IET_Intelligent_Transport_Systems2022.pdf
+    doi: https://ietresearch.onlinelibrary.wiley.com/doi/full/10.1049/itr2.12162
+
+  - type: journal
+    badge: FAC 2021
+    title: "SDLV: Verification of Steering Angle Safety for Self-Driving Cars"
+    authors: Huihui Wu, Deyun Lyu, Tengxiang Cui, Gang Hou, Masahiko Watanabe, Weiqiang Kong
+    venue: Formal Aspects of Computing, 2021.
+    pdf: pubs/FAC2021.pdf
+    doi: https://link.springer.com/article/10.1007/s00165-021-00539-2
+
+  # ---- Workshop & competition ----
+  - type: workshop
+    badge: AISQ 2026
+    title: A Preliminary Evaluation of the Non-determinism of VLAs for Robotic Tasks
+    authors: Antonin Rousseau, Deyun Lyu, Paolo Arcaini, Fuyuki Ishikawa, Gilles Perrouin
+    venue: The 3rd International Workshop on Advanced Intelligent Software Applications (AISQ 2026), co-located with ISSRE 2026
+    status: to appear
+    pdf: pubs/AISQ2026.pdf
+
+  - type: workshop
+    badge: ARCH 2026
+    title: "ARCH-COMP26 Category Report: Falsification"
+    authors: Tanmay Khandait, Paolo Arcaini, Georgios Fainekos, Federico Formica, Sauvik Gon, Ali Kaya, Atanu Kundu, Deyun Lyu, Claudio Menghi, Giulia Pedrielli, Ivan Porres, Rajarshi Ray, Quinn Thibeault, Masaki Waga and Zhenya Zhang
+    venue: The 13th International Workshop on Applied Verification of Continuous and Hybrid Systems.
+    paper: https://easychair.org/publications/paper/DtZ3
+
+  - type: workshop
+    badge: ARCH 2025
+    title: "ARCH-COMP25 Category Report: Falsification"
+    authors: Tanmay Khandait, Deyun Lyu†, Paolo Arcaini, Georgios Fainekos, Federico Formica, Sauvik Gon, Abdelrahman Hekal, Atanu Kundu, Claudio Menghi, Giulia Pedrielli, Rajarshi Ray, Quinn Thibeault, Masaki Waga and Zhenya Zhang
+    venue: The 12th International Workshop on Applied Verification of Continuous and Hybrid Systems.
+    paper: https://easychair.org/publications/paper/xX5W
+
+  # ---- Patents ----
+  - type: patent
+    badge: US Patent
+    year: 2020            # used only for the "By year" view
+    title: Method for Adaptively Detecting Chessboard Sub-Pixel Level Corner Points
+    authors: Wei Zhong, Deyun Lyu, Weiqiang Kong, Risheng Liu, Xin Fan, Zhongxuan Luo, Shengquan Li
+    venue: U.S. Patent No. 11,900,634, Granted.
+    url: https://patents.google.com/patent/US11900634B2/en
+
+  - type: patent
+    badge: US Patent
+    year: 2020            # used only for the "By year" view
+    title: Method for Fully Automatically Detecting Chessboard Corner Points
+    authors: Weiqiang Kong, Deyun Lyu, Wei Zhong, Risheng Liu, Xin Fan, Zhongxuan Luo
+    venue: U.S. Patent No. 12,094,152, Granted.
+    url: https://patents.google.com/patent/US12094152B2/en
+
+  - type: patent
+    badge: US Patent
+    year: 2020            # used only for the "By year" view
+    title: Method for Infrared Small Target Detection Based on Depth Map in Complex Scene
+    authors: Weiqiang Kong, Deyun Lyu, Wei Zhong, Risheng Liu, Xin Fan, Zhongxuan Luo
+    venue: U.S. Patent No. 12,108,022, Granted.
+    url: https://patents.google.com/patent/US12108022B2/en
+
+# ---------------------------------------------------------------------
+#  Talks — newest first. Optional: tag, pdf, poster, slides.
+talks:
+  - date: Sept. 2026
+    title: Fault Localization of AI-Enabled Cyber-Physical Systems by Exploiting Temporal Neuron Activation
+    url: https://ses.sigse.jp/2026/
+    tag: Invited
+    desc: Top Conference/Journal Special Talk (トップカンファレンス・トップ論文誌特別講演), IPSJ/SIGSE Software Engineering Symposium (ソフトウェアエンジニアリングシンポジウム 2026), Keio University, Yokohama, Japan.
+  - date: Sept. 2026
+    title: Fault Localization of AI-Enabled Cyber-Physical Systems by Exploiting Temporal Neuron Activation
+    url: https://jssst2026.wordpress.com/
+    tag: Invited
+    desc: Top Conference/Journal Special Talk (トップカンファレンス・トップ論文誌特別講演), the 43rd Annual Conference of the Japan Society for Software Science and Technology (日本ソフトウェア科学会第43回大会), Future University Hakodate, Hokkaido, Japan.
+  - date: Sept. 2026
+    title: "SpectAcle: Fault Localisation of AI-Enabled CPS by Exploiting Sequences of DNN Controller Inferences"
+    url: https://www.ipsj.or.jp/event/fit/fit2026/index.html
+    tag: Invited
+    desc: Top Conference/Journal Special Talk (トップカンファレンス・トップ論文誌特別講演), the 25th Forum on Information Technology (第25回情報科学技術フォーラム, FIT2026), Kitakyushu, Japan.
+  - date: Nov. 2025
+    title: Quality Assurance of AI-Enabled Cyber-Physical Systems
+    url: https://www.ipsj.or.jp/kenkyukai/event/se221.html
+    tag: Invited
+    desc: The IPSJ/SIGSE 221st Software Engineering Research Symposium (第221回ソフトウェア工学研究発表会), Todaiji Temple, Nara, Japan.
+  - date: Nov. 2025
+    title: "SpectAcle: Fault Localisation of AI-Enabled CPS by Exploiting Sequences of DNN Controller Inferences"
+    url: https://conf.researchr.org/profile/ase-2025/deyunlyu
+    desc: ASE 2025 (Journal-First Track), Seoul, South Korea.
+  - date: Nov. 2025
+    title: SSBSE Summary of Search-Based Repair of DNN Controllers of AI-Enabled Cyber-Physical Systems Guided by System-Level Specifications
+    url: https://conf.researchr.org/track/ssbse-2025/ssbse-2025-hop
+    desc: SSBSE 2025 (Hot-off-the-Press Track), Seoul, South Korea.
+  - date: Sept. 2025
+    title: "SpectAcle: Fault Localisation of AI-Enabled CPS by Exploiting Sequences of DNN Controller Inferences"
+    url: https://ses.sigse.jp/2025/program.html
+    desc: IPSJ/SIGSE Software Engineering Symposium (ソフトウェアエンジニアリングシンポジウム 2025), Waseda University, Tokyo, Japan.
+  - date: Sept. 2024
+    title: Search-Based Repair of DNN Controllers of AI-Enabled Cyber-Physical Systems Guided by System-Level Specifications
+    url: https://jssst2024.wordpress.com/
+    tag: Invited
+    pdf: pubs/JSSST41_Oral.pdf
+    desc: Top Conference/Journal Special Talk (トップカンファレンス・トップ論文誌特別講演), the 41st Annual Conference of the Japan Society for Software Science and Technology (日本ソフトウェア科学会第 41 回大会), Ritsumeikan University, Osaka, Japan.
+  - date: Sept. 2022
+    title: "FalsifAI: Falsification of AI-Enabled Hybrid Control Systems Guided by Time-Aware Coverage Criteria"
+    url: https://jssst2022.wordpress.com/program/
+    poster: pubs/JSSST39_Poster.pdf
+    desc: Demo/Poster Session (デモ・ポスターセッション), the 39th Annual Conference of the Japan Society for Software Science and Technology (日本ソフトウェア科学会第39回大会), Nanzan University, Nagoya, Japan.
+
+# ---------------------------------------------------------------------
+experience:
+  - when: Apr. 2025 – Present
+    title: Research Fellow
+    where: National Institute of Informatics, Tokyo, Japan
+  - when: Oct. 2020 – Mar. 2025
+    title: Ph.D., Doctor of Information Science
+    where: Graduate School of Information Science and Electrical Engineering (ISEE), Kyushu University
+  - when: Sept. 2018 – Jun. 2020
+    title: M.S. in Software Engineering
+    where: Dalian University of Technology
+  - when: Sept. 2014 – Jun. 2018
+    title: B.S. in Network Engineering
+    where: Dalian University of Technology
+
+research_experience:
+  - title: Engineerable AI Project
+    url: https://www.jst.go.jp/mirai/jp/program/super-smart/JPMJMI20B8.html
+    meta: Visiting Researcher, [National Institute of Informatics](https://www.nii.ac.jp/) · Sept. 2023 – Mar. 2024 · Tokyo, Japan
+    bullets:
+      - Developed a fault localisation approach to localise faulty weights in DNN controllers.
+      - Proposed the first search-based repair approach for DNN controllers of AI-CPSs.
+  - title: Vehicle-Mounted Visible–Infrared Stereo Vision Perception Unit
+    meta: Research Assistant, [Dalian University of Technology](https://en.dlut.edu.cn/) · June 2018 – Sept. 2019 · Dalian, China
+    bullets:
+      - Designed automated sub-pixel chessboard corner detection methods and implemented them as practical calibration tools.
+      - Developed efficient external parameter optimization and registration approaches for visible–infrared stereo vision perception systems.
+      - Proposed a depth map-based method for detecting small infrared/colour targets in complex scenes.
+
+teaching:
+  - Python Programming Exercises (Pythonプログラミング演習) (for undergraduate students), Summer 2024, Kyushu University
+  - Python Programming Exercises (Pythonプログラミング演習) (for undergraduate students), Summer 2023, Kyushu University
+  - C++ Programming Exercises, Fall 2019, Dalian University of Technology
+  - C Programming Exercises, Spring 2019, Dalian University of Technology
+  - Operating Systems Practicum, Fall 2018, Dalian University of Technology
+
+# ---------------------------------------------------------------------
+#  Service — each entry: abbr + years (badge), name (full venue), role.
+#  `role` may contain links. Journals default to role "Reviewer".
+service:
+  conference:
+    - abbr: ICST
+      years: "2027"
+      name: The 20th IEEE International Conference on Software Testing, Verification and Validation
+      role: "[PC Member](https://conf.researchr.org/track/icst-2027/icst-2027-research-papers)"
+    - abbr: ISSRE
+      years: "2027"
+      name: The 38th IEEE International Symposium on Software Reliability Engineering
+      role: "[PC Member](https://conf.researchr.org/committee/issre-2027/issre-2027-papers-program-committee)"
+    - abbr: HRI
+      years: "2027"
+      name: The 22nd Annual ACM/IEEE International Conference on Human-Robot Interaction
+      role: "[Reviewer](https://humanrobotinteraction.org/2027/)"
+    - abbr: FMAS
+      years: "2026"
+      name: The 8th International Workshop on Formal Methods for Autonomous Systems
+      role: "[PC Member](https://fmasworkshop.github.io/FMAS2026/)"
+    - abbr: CIVS
+      years: "2026"
+      name: The 4th CCF Intelligent Vehicles Symposium
+      role: Reviewer
+    - abbr: ASE
+      years: "2026"
+      name: The 41st IEEE/ACM International Conference on Automated Software Engineering
+      role: "[PC Member of Tools and Datasets Track](https://conf.researchr.org/track/ase-2026/ase-2026-tools-and-data-sets)"
+    - abbr: SSBSE
+      years: "2026"
+      name: The 18th International Symposium on Search-Based Software Engineering
+      role: "[PC Member of Hot-off-the-Press Track](https://conf.researchr.org/track/ssbse-2026/ssbse-2026-hot-off-the-press-track)"
+    - abbr: FM
+      years: "2026"
+      name: The 27th International Symposium on Formal Methods
+      role: "[Web Chair](https://conf.researchr.org/home/fm-2026) and [Artifact Evaluation PC Member](https://conf.researchr.org/committee/fm-2026/fm-2026-artifact-evaluation-artifact-evaluation-committee)"
+    - abbr: ATVA
+      years: "2025"
+      name: The 23rd International Symposium on Automated Technology for Verification and Analysis
+      role: "[Artifact Evaluation PC Member](https://conf.researchr.org/committee/atva-2025/atva-2025-artifact-evaluation-committee)"
+    - abbr: AAAI
+      years: "2023–25"
+      name: The 37th–39th AAAI Conference on Artificial Intelligence
+      role: PC Member
+    - abbr: ICECCS
+      years: "2024"
+      name: The 28th International Conference on Engineering of Complex Computer Systems
+      role: Reviewer
+    - abbr: ICML
+      years: "2022"
+      name: The 39th International Conference on Machine Learning
+      role: Reviewer
+    - abbr: ICSE
+      years: "2021"
+      name: The 43rd IEEE/ACM International Conference on Software Engineering
+      role: "[Reviewer](https://www.computer.org/csdl/pds/api/csdl/proceedings/download-article/1sEXnn1Xjpe/pdf)"
+  journals:
+    - { abbr: TSE,   years: "2026",       name: IEEE Transactions on Software Engineering }
+    - { abbr: TOSEM, years: "2025–26",    name: ACM Transactions on Software Engineering and Methodology }
+    - { abbr: JSS,   years: "2026",       name: Journal of Systems and Software }
+    - { abbr: SCP,   years: "2026",       name: Science of Computer Programming }
+    - { abbr: ASEJ,  years: "2026",       name: Automated Software Engineering }
+    - { abbr: RDCPS, years: "2025",       name: "Research Directions: Cyber-Physical Systems" }
+    - { abbr: EMSE,  years: "2024",       name: Empirical Software Engineering }
+    - { abbr: TRel,  years: "2023",       name: IEEE Transactions on Reliability }
+  shadow: [ASE, FSE, ISSTA, EMSOFT, ICST, TASE, IROS 2025, CAIN]
+
+# ---------------------------------------------------------------------
+awards:
+  - year: 2025
+    text: "[2025 IPSJ SIG-SE Excellent Research Award](https://www.ipsj.or.jp/award/se-award2.html) (情報処理学会 ソフトウェア工学研究会 2025年度卓越研究賞), Aug. 2025."
+  - year: 2025
+    text: Ph.D. Dissertation selected as 2025 IPSJ SIG-SE Recommended Doctoral Dissertation (情報処理学会 ソフトウェア工学研究会 2025年度推薦博士論文), Information Processing Society of Japan, June 2025.
+  - year: 2024
+    text: GECCO 2024 Student Travel Grant (USD 600), ACM Special Interest Group on Genetic and Evolutionary Computation, May 2024.
+  - year: 2021
+    text: "[JST-SPRING, 次世代研究者挑戦的研究プログラム](https://www.jst.go.jp/jisedai/spring/) (Stipend: JPY 2,400,000/year), Supported by the Japan Science and Technology Agency (JST), Oct. 2021 – Sept. 2023."
+  - year: 2021
+    text: "[Kyushu University Graduate Research Support Scholarship (九州大学大学院研究支援奨学金)](https://www.kyushu-u.ac.jp/f/42046/2021kenkyushien.pdf) (JPY 250,000), Kyushu University, Sept. 2021."
+  - year: 2018
+    text: First-Class Scholarship of the Graduate School (CNY 19,600/year), Dalian University of Technology, Sept. 2018 – June 2020.
+
+grants:
+  - title: Principal Investigator · Support for Pioneering Research Initiated by the Next Generation (次世代研究者挑戦的研究プログラム)
+    meta: Japan Science and Technology Agency (JST) · Oct. 2021 – Sept. 2023
+    text: "Grant No. JPMJSP2136 · Research Funding: JPY 500,000 annually (total JPY 1,000,000)."
