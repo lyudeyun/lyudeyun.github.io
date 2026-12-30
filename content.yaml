@@ -62,8 +62,8 @@ about:
         **software engineering for physical AI**, such as end-to-end autonomous driving systems (with
         [Toyota](https://global.toyota/en/) and [JARI](https://www.jari.or.jp/en/)) and robots controlled by vision-language-action (VLA) models.
         I received my PhD from [Kyushu University](https://www.kyushu-u.ac.jp/en/) in 2025, supervised by Prof.
-        [Jianjun Zhao](http://stap.ait.kyushu-u.ac.jp/~zhao/) and co-advised by Prof.
-        [Paolo Arcaini](https://group-mmm.org/~arcaini/) and Prof. [Zhenya Zhang](https://choshina.github.io/).
+        [Jianjun Zhao](https://jianjunzhao-home.github.io/) and co-advised by Prof.
+        [Paolo Arcaini](https://parcaini.github.io/) and Prof. [Zhenya Zhang](https://choshina.github.io/).
     - lead: >-
         Neural networks are increasingly <em>trusted</em> to drive cars and control robots.
         My long-term goal is to make them as **trustworthy as the safety-critical systems we already rely on**,
@@ -101,7 +101,7 @@ news_visible: 6        # how many items to show before "Show all"
 news:
   - date: 2026-12-31
     new: true
-    text: "Our project “Agentic Safety Assurance of Cyber-Physical Systems: LLMs that Hypothesize, Test, Diagnose, and Repair” has been accepted into the **[Anthropic AI for Science Program](https://www.anthropic.com/science)**, receiving up to USD 25,000 in research credits! 🦀🎉"
+    text: "My project “Agentic Safety Assurance of Cyber-Physical Systems: LLMs that Hypothesize, Test, Diagnose, and Repair” has been accepted into the **[Anthropic AI for Science Program](https://www.anthropic.com/science)**, receiving up to USD 25,000 in research credits! 🦀🎉"
   - date: 2026-08-12
     text: "“A Preliminary Evaluation of the Non-determinism of VLAs for Robotic Tasks” is accepted at **AISQ 2026** (co-located with ISSRE 2026). Congratulations to Antonin!"
   - date: 2026-07-13
