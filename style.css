@@ -185,12 +185,11 @@ h1, h2, h3, h4 { margin: 0; }
 .lead { font-size: 17px; }
 .note { font-size: 13px; color: var(--muted); }
 
-.chips { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2, max-content); gap: 8px; }
-.chips li { justify-self: stretch; }
+.chips { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 8px; }
 .chips li {
   display: inline-flex; align-items: center; gap: 8px;
   background: var(--surface); border: 1px solid var(--border);
-  padding: 7px 14px; border-radius: 999px; font-size: 14px; font-weight: 500;
+  padding: 6px 13px; border-radius: 999px; font-size: 13.5px; font-weight: 500;
 }
 .chips i { color: var(--accent); font-size: 13px; }
 
@@ -512,7 +511,6 @@ h1, h2, h3, h4 { margin: 0; }
   .news li, .talks li, .awards li { grid-template-columns: 1fr; gap: 2px; }
   .pub { grid-template-columns: 1fr; gap: 10px; padding: 16px; }
   .diagrams, .steps { grid-template-columns: 1fr; }
-  .chips { grid-template-columns: 1fr; }
   .svc li { grid-template-columns: 1fr; gap: 4px; }
   .section-title { font-size: 23px; }
 }

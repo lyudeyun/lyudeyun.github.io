@@ -99,11 +99,12 @@ about:
 #  `icon: trophy` (optional) adds a small icon.
 news_visible: 6        # how many items to show before "Show all"
 news:
-  - date: 2026-08-12
+  - date: 2026-12-31
     new: true
+    text: "Our project “Agentic Safety Assurance of Cyber-Physical Systems: LLMs that Hypothesize, Test, Diagnose, and Repair” has been accepted into the **[Anthropic AI for Science Program](https://www.anthropic.com/science)**, receiving up to USD 25,000 in research credits! 🦀🎉"
+  - date: 2026-08-12
     text: "“A Preliminary Evaluation of the Non-determinism of VLAs for Robotic Tasks” is accepted at **AISQ 2026** (co-located with ISSRE 2026). Congratulations to Antonin!"
   - date: 2026-07-13
-    new: true
     text: "“On the Effectiveness of Open-Loop DNN Repair in End-to-End Autonomous Driving Systems” is accepted at **ISSRE 2026** (in collaboration with Toyota)."
   - date: 2025-12-22
     text: "“ARCH-COMP25 Category Report: Falsification” is now available."
@@ -450,6 +451,9 @@ awards:
     text: First-Class Scholarship of the Graduate School (CNY 19,600/year), Dalian University of Technology, Sept. 2018 – June 2020.
 
 grants:
+  - title: "Principal Investigator · Agentic Safety Assurance of Cyber-Physical Systems: LLMs that Hypothesize, Test, Diagnose, and Repair"
+    meta: "[Anthropic AI for Science Program](https://www.anthropic.com/science) · Dec. 2026"
+    text: "Research Credits: up to USD 25,000 (initial award of USD 12,500)."
   - title: Principal Investigator · Support for Pioneering Research Initiated by the Next Generation (次世代研究者挑戦的研究プログラム)
     meta: Japan Science and Technology Agency (JST) · Oct. 2021 – Sept. 2023
     text: "Grant No. JPMJSP2136 · Research Funding: JPY 500,000 annually (total JPY 1,000,000)."

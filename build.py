@@ -366,9 +366,11 @@ def render_awards(c):
         out.append('<ul class="awards">%s</ul>' % rows)
     if c.get("grants"):
         out.append('<h3 class="sub-title">Research Grants</h3>')
+        cards = []
         for g in c["grants"]:
-            out.append('<div class="card grant"><h4>%s</h4><p class="card-meta">%s</p><p>%s</p></div>'
-                       % (md(g.get("title")), md(g.get("meta")), md(g.get("text"))))
+            cards.append('<div class="card grant"><h4>%s</h4><p class="card-meta">%s</p><p>%s</p></div>'
+                         % (md(g.get("title")), md(g.get("meta")), md(g.get("text"))))
+        out.append('<div class="cards">\n%s\n</div>' % "\n".join(cards))
     return "\n".join(out)
 
 
