@@ -162,6 +162,19 @@
   window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();
 
+  // ---- Mobile nav right-edge fade hint ----
+  var navBar = document.querySelector(".nav");
+  if (navBar) {
+    function syncNavFade() {
+      var atEnd = navBar.scrollWidth <= navBar.clientWidth + 2 ||
+                  navBar.scrollLeft + navBar.clientWidth >= navBar.scrollWidth - 4;
+      navBar.classList.toggle("at-end", atEnd);
+    }
+    navBar.addEventListener("scroll", syncNavFade, { passive: true });
+    window.addEventListener("resize", syncNavFade, { passive: true });
+    syncNavFade();
+  }
+
   // ---- Reveal on scroll ----
   var revealTargets = document.querySelectorAll(".pub, .card, .timeline li, .callout");
   if ("IntersectionObserver" in window) {
@@ -175,65 +188,82 @@
 
   // ---- Interactive 4-stage animation for the research story diagram ----
   (function initStoryDiagram() {
-    var svg = document.getElementById("figStory");
-    if (!svg) return;
-    var figure = svg.closest(".diagram");
+    var figure = document.querySelector("#about .diagram");
     if (!figure) return;
+    var svgs = Array.prototype.slice.call(figure.querySelectorAll("svg"));
+    if (!svgs.length) return;
 
     var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    var badPath = document.getElementById("figBadPath");
-    var fixPath = document.getElementById("figFixPath");
-    var enfPath = document.getElementById("figEnfPath");
-    var curveMask = document.getElementById("figExplainCurveMask");
-    var upMask = document.getElementById("figExplainUpMask");
-    var linkFixMask = document.getElementById("figLinkFixMask");
-    var linkEnfMask = document.getElementById("figLinkEnfMask");
-    if (!badPath || !fixPath || !enfPath || !curveMask || !upMask || !linkFixMask || !linkEnfMask) return;
-
-    var badDots = svg.querySelectorAll("#figBadDots circle");
-    var fixDots = svg.querySelectorAll("#figFixDots circle");
-    var enfDots = svg.querySelectorAll("#figEnfDots circle");
-    var egoStart = document.getElementById("figEgoStart");
-    var carBad = document.getElementById("figCarBad");
-    var carFix = document.getElementById("figCarFix");
-    var carEnf = document.getElementById("figCarEnf");
-    var collision = document.getElementById("figCollision");
-    var decision = document.getElementById("figDecision");
-    var num2 = document.getElementById("figNum2");
-    var num3 = document.getElementById("figNum3");
-    var num4 = document.getElementById("figNum4");
-    var fixGoal = document.getElementById("figFixGoal");
-    var enfWrap = document.getElementById("figEnfWrap");
-    var hazard = document.getElementById("figHazard");
-    var enfNode = document.getElementById("figEnfNode");
-    var enfGoal = document.getElementById("figEnfGoal");
-    var netBadWrap = document.getElementById("figNetBadWrap");
-    var netFixWrap = document.getElementById("figNetFixWrap");
-    var stage1 = svg.querySelector(".fig-stage-1");
-    var stage2 = svg.querySelector(".fig-stage-2");
-    var stage3 = svg.querySelector(".fig-stage-3");
-    var stage4 = svg.querySelector(".fig-stage-4");
+    var mobileMQ = window.matchMedia ? window.matchMedia("(max-width: 640px)") : null;
     var stepCards = document.querySelectorAll("#about .steps .step");
 
-    var L_BAD = badPath.getTotalLength();
-    var L_FIX = fixPath.getTotalLength();
-    var L_ENF = enfPath.getTotalLength();
-    var L_CURVE = curveMask.getTotalLength();
-    var L_UP = upMask.getTotalLength();
-    var L_LINK = linkFixMask.getTotalLength();
-    var L_LINK_ENF = linkEnfMask.getTotalLength();
+    function bindSvg(svg) {
+      var q = function (sel) { return svg.querySelector(sel); };
+      var badPath = q('[data-role="bad-path"]');
+      var fixPath = q('[data-role="fix-path"]');
+      var enfPath = q('[data-role="enf-path"]');
+      var curveMask = q('[data-role="explain-curve-mask"]');
+      var upMask = q('[data-role="explain-up-mask"]');
+      var linkFixMask = q('[data-role="link-fix-mask"]');
+      var linkEnfMask = q('[data-role="link-enf-mask"]');
+      if (!badPath || !fixPath || !enfPath || !curveMask || !upMask || !linkFixMask || !linkEnfMask) return null;
 
-    [
-      [badPath, L_BAD],
-      [fixPath, L_FIX],
-      [enfPath, L_ENF],
-      [curveMask, L_CURVE],
-      [upMask, L_UP],
-      [linkFixMask, L_LINK],
-      [linkEnfMask, L_LINK_ENF]
-    ].forEach(function (pair) {
-      pair[0].style.strokeDasharray = pair[1];
-    });
+      var ctx = {
+        svg: svg,
+        badPath: badPath, fixPath: fixPath, enfPath: enfPath,
+        curveMask: curveMask, upMask: upMask, linkFixMask: linkFixMask, linkEnfMask: linkEnfMask,
+        badDots: svg.querySelectorAll('[data-role="bad-dots"] circle'),
+        fixDots: svg.querySelectorAll('[data-role="fix-dots"] circle'),
+        enfDots: svg.querySelectorAll('[data-role="enf-dots"] circle'),
+        egoStart: q('[data-role="ego-start"]'),
+        carBad: q('[data-role="car-bad"]'),
+        carFix: q('[data-role="car-fix"]'),
+        carEnf: q('[data-role="car-enf"]'),
+        collision: q('[data-role="collision"]'),
+        decision: q('[data-role="decision"]'),
+        num2: q('[data-role="num-2"]'),
+        num3: q('[data-role="num-3"]'),
+        num4: q('[data-role="num-4"]'),
+        fixGoal: q('[data-role="fix-goal"]'),
+        enfWrap: q('[data-role="enf-wrap"]'),
+        hazard: q('[data-role="hazard"]'),
+        enfNode: q('[data-role="enf-node"]'),
+        enfGoal: q('[data-role="enf-goal"]'),
+        netBadWrap: q('[data-role="net-bad-wrap"]'),
+        netFixWrap: q('[data-role="net-fix-wrap"]'),
+        stage1: q(".fig-stage-1"),
+        stage2: q(".fig-stage-2"),
+        stage3: q(".fig-stage-3"),
+        stage4: q(".fig-stage-4"),
+        lengthsReady: false
+      };
+      return ctx;
+    }
+
+    function ensureLengths(c) {
+      if (c.lengthsReady) return;
+      c.L_BAD = c.badPath.getTotalLength();
+      c.L_FIX = c.fixPath.getTotalLength();
+      c.L_ENF = c.enfPath.getTotalLength();
+      c.L_CURVE = c.curveMask.getTotalLength();
+      c.L_UP = c.upMask.getTotalLength();
+      c.L_LINK = c.linkFixMask.getTotalLength();
+      c.L_LINK_ENF = c.linkEnfMask.getTotalLength();
+      [
+        [c.badPath, c.L_BAD], [c.fixPath, c.L_FIX], [c.enfPath, c.L_ENF],
+        [c.curveMask, c.L_CURVE], [c.upMask, c.L_UP],
+        [c.linkFixMask, c.L_LINK], [c.linkEnfMask, c.L_LINK_ENF]
+      ].forEach(function (pair) { pair[0].style.strokeDasharray = pair[1]; });
+      c.lengthsReady = true;
+    }
+
+    var desktopCtx = bindSvg(figure.querySelector(".fig-desktop") || svgs[0]);
+    var mobileCtx = figure.querySelector(".fig-mobile") ? bindSvg(figure.querySelector(".fig-mobile")) : null;
+    if (!desktopCtx) return;
+
+    function activeCtx() {
+      return (mobileCtx && mobileMQ && mobileMQ.matches) ? mobileCtx : desktopCtx;
+    }
 
     function clamp01(v) { return v < 0 ? 0 : (v > 1 ? 1 : v); }
     function easeInOut(t) { return t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2; }
@@ -243,41 +273,47 @@
       stepCards.forEach(function (c, i) { c.classList.toggle("is-active", i === idx); });
     }
 
+    function setStaticFullOne(c) {
+      if (!c) return;
+      ensureLengths(c);
+      c.badPath.style.strokeDashoffset = 0;
+      c.fixPath.style.strokeDashoffset = 0;
+      c.enfPath.style.strokeDashoffset = 0;
+      c.curveMask.style.strokeDashoffset = 0;
+      c.upMask.style.strokeDashoffset = 0;
+      c.linkFixMask.style.strokeDashoffset = 0;
+      c.linkEnfMask.style.strokeDashoffset = 0;
+      c.badDots.forEach(function (d) { d.style.opacity = 1; });
+      c.fixDots.forEach(function (d) { d.style.opacity = 1; });
+      c.enfDots.forEach(function (d) { d.style.opacity = 1; });
+      c.egoStart.style.opacity = 1;
+      c.carBad.style.opacity = 0;
+      c.carFix.style.opacity = 0;
+      c.carEnf.style.opacity = 0;
+      c.collision.style.opacity = 1;
+      c.decision.style.opacity = 1;
+      c.num2.style.opacity = 1;
+      c.num3.style.opacity = 1;
+      c.num4.style.opacity = 1;
+      c.fixGoal.style.opacity = 1;
+      c.netBadWrap.style.opacity = 1;
+      c.netFixWrap.style.opacity = 1;
+      c.enfWrap.style.opacity = 1;
+      c.hazard.style.opacity = 1;
+      c.enfNode.style.opacity = 1;
+      c.enfGoal.style.opacity = 1;
+      c.stage1.classList.remove("is-pulsing");
+      c.stage2.classList.remove("is-pulsing");
+      c.stage3.classList.remove("is-pulsing");
+      c.stage4.classList.remove("is-pulsing");
+    }
+
     function setStaticFull() {
-      badPath.style.strokeDashoffset = 0;
-      fixPath.style.strokeDashoffset = 0;
-      enfPath.style.strokeDashoffset = 0;
-      curveMask.style.strokeDashoffset = 0;
-      upMask.style.strokeDashoffset = 0;
-      linkFixMask.style.strokeDashoffset = 0;
-      linkEnfMask.style.strokeDashoffset = 0;
-      badDots.forEach(function (d) { d.style.opacity = 1; });
-      fixDots.forEach(function (d) { d.style.opacity = 1; });
-      enfDots.forEach(function (d) { d.style.opacity = 1; });
-      egoStart.style.opacity = 1;
-      carBad.style.opacity = 0;
-      carFix.style.opacity = 0;
-      carEnf.style.opacity = 0;
-      collision.style.opacity = 1;
-      decision.style.opacity = 1;
-      num2.style.opacity = 1;
-      num3.style.opacity = 1;
-      num4.style.opacity = 1;
-      fixGoal.style.opacity = 1;
-      netBadWrap.style.opacity = 1;
-      netFixWrap.style.opacity = 1;
-      enfWrap.style.opacity = 1;
-      hazard.style.opacity = 1;
-      enfNode.style.opacity = 1;
-      enfGoal.style.opacity = 1;
-      stage1.classList.remove("is-pulsing");
-      stage2.classList.remove("is-pulsing");
-      stage3.classList.remove("is-pulsing");
-      stage4.classList.remove("is-pulsing");
+      setStaticFullOne(desktopCtx);
+      setStaticFullOne(mobileCtx);
       setActiveCard(-1);
     }
 
-    // Play / replay / pause control in top-left corner of the diagram
     var ctrl = document.createElement("button");
     ctrl.type = "button";
     ctrl.className = "fig-ctrl";
@@ -290,7 +326,7 @@
     var rafId = 0;
     var lastTs = 0;
     var elapsed = 0;
-    var PLAY_DURATION = 10450; // ms for one calm 4-stage walkthrough, then rest on full static diagram
+    var PLAY_DURATION = 10450;
     var pulsedCollision = false;
 
     function updateCtrl() {
@@ -316,7 +352,9 @@
     }
 
     function render(ms) {
-      var t = ms / 1000; // 0 .. 10.45s
+      var c = activeCtx();
+      ensureLengths(c);
+      var t = ms / 1000;
 
       if (t < 0.08) pulsedCollision = false;
 
@@ -324,87 +362,86 @@
       var pDrive = easeInOut(clamp01((t - 0.15) / 1.8));
       var carX = 39 + (339 - 39) * pDrive;
       var badTrailLen = clamp01((carX - 56) / (316 - 56));
-      badPath.style.strokeDashoffset = L_BAD * (1 - badTrailLen);
+      c.badPath.style.strokeDashoffset = c.L_BAD * (1 - badTrailLen);
 
-      badDots.forEach(function (d) {
+      c.badDots.forEach(function (d) {
         var dx = parseFloat(d.getAttribute("data-x"));
         d.style.opacity = carX >= dx ? 1 : 0;
       });
 
       var pImpact = clamp01((t - 1.9) / 0.35);
-      egoStart.style.opacity = pDrive > 0.02 ? (t >= 10.1 ? 1 : 0.25) : 1;
+      c.egoStart.style.opacity = pDrive > 0.02 ? (t >= 10.1 ? 1 : 0.25) : 1;
       if (t < 2.25) {
-        carBad.style.opacity = 1 - pImpact;
-        carBad.setAttribute("transform", "translate(" + carX.toFixed(1) + " 140)");
+        c.carBad.style.opacity = 1 - pImpact;
+        c.carBad.setAttribute("transform", "translate(" + carX.toFixed(1) + " 140)");
       } else {
-        carBad.style.opacity = 0;
+        c.carBad.style.opacity = 0;
       }
-      collision.style.opacity = easeOut(pImpact);
+      c.collision.style.opacity = easeOut(pImpact);
       if (pImpact > 0.15 && !pulsedCollision) {
         pulsedCollision = true;
-        stage1.classList.remove("is-pulsing");
-        void svg.offsetWidth;
-        stage1.classList.add("is-pulsing");
+        c.stage1.classList.remove("is-pulsing");
+        void c.svg.offsetWidth;
+        c.stage1.classList.add("is-pulsing");
       }
 
       // --- Stage 2: Explain (2.5s -> 4.9s) ---
       var pCurve = easeInOut(clamp01((t - 2.55) / 1.1));
       var pUp = easeInOut(clamp01((t - 3.7) / 0.8));
-      curveMask.style.strokeDashoffset = L_CURVE * (1 - pCurve);
-      num2.style.opacity = clamp01((pCurve - 0.35) / 0.3);
-      decision.style.opacity = clamp01((t - 3.5) / 0.25);
-      upMask.style.strokeDashoffset = L_UP * (1 - pUp);
-      netBadWrap.style.opacity = 0.38 + 0.62 * clamp01((t - 4.2) / 0.45);
-      stage2.classList.toggle("is-pulsing", t >= 3.6 && t < 5.05);
+      c.curveMask.style.strokeDashoffset = c.L_CURVE * (1 - pCurve);
+      c.num2.style.opacity = clamp01((pCurve - 0.35) / 0.3);
+      c.decision.style.opacity = clamp01((t - 3.5) / 0.25);
+      c.upMask.style.strokeDashoffset = c.L_UP * (1 - pUp);
+      c.netBadWrap.style.opacity = 0.38 + 0.62 * clamp01((t - 4.2) / 0.45);
+      c.stage2.classList.toggle("is-pulsing", t >= 3.6 && t < 5.05);
 
       // --- Stage 3: Fix (5.0s -> 7.5s) ---
       var pNetFix = clamp01((t - 5.0) / 0.4);
       var pLinkFix = easeOut(clamp01((t - 5.25) / 0.4));
       var pFixDrive = easeInOut(clamp01((t - 5.45) / 1.75));
-      netFixWrap.style.opacity = 0.38 + 0.62 * pNetFix;
-      linkFixMask.style.strokeDashoffset = L_LINK * (1 - pLinkFix);
-      fixPath.style.strokeDashoffset = L_FIX * (1 - pFixDrive);
-      fixDots.forEach(function (d) {
+      c.netFixWrap.style.opacity = 0.38 + 0.62 * pNetFix;
+      c.linkFixMask.style.strokeDashoffset = c.L_LINK * (1 - pLinkFix);
+      c.fixPath.style.strokeDashoffset = c.L_FIX * (1 - pFixDrive);
+      c.fixDots.forEach(function (d) {
         var dt = parseFloat(d.getAttribute("data-t"));
         d.style.opacity = pFixDrive >= dt ? 1 : 0;
       });
-      num3.style.opacity = clamp01((pFixDrive - 0.65) / 0.2);
+      c.num3.style.opacity = clamp01((pFixDrive - 0.65) / 0.2);
 
       var pFixArrive = clamp01((t - 7.15) / 0.3);
       if (t >= 5.45 && t < 7.45) {
-        placeCarOnPath(carFix, fixPath, L_FIX, pFixDrive, clamp01((t - 5.45) / 0.15), pFixArrive);
+        placeCarOnPath(c.carFix, c.fixPath, c.L_FIX, pFixDrive, clamp01((t - 5.45) / 0.15), pFixArrive);
       } else {
-        carFix.style.opacity = 0;
+        c.carFix.style.opacity = 0;
       }
-      fixGoal.style.opacity = easeOut(pFixArrive);
-      stage3.classList.toggle("is-pulsing", t >= 5.05 && t < 7.45);
+      c.fixGoal.style.opacity = easeOut(pFixArrive);
+      c.stage3.classList.toggle("is-pulsing", t >= 5.05 && t < 7.45);
 
       // --- Stage 4: Enforce (7.5s -> 10.4s) ---
       var pHazard = easeOut(clamp01((t - 7.5) / 0.4));
       var pEnfWrap = clamp01((t - 7.65) / 0.35);
       var pLinkEnf = easeOut(clamp01((t - 7.85) / 0.4));
       var pEnfDrive = easeInOut(clamp01((t - 8.1) / 1.9));
-      hazard.style.opacity = pHazard;
-      enfWrap.style.opacity = 0.35 + 0.65 * pEnfWrap;
-      linkEnfMask.style.strokeDashoffset = L_LINK_ENF * (1 - pLinkEnf);
-      enfNode.style.opacity = clamp01((t - 8.15) / 0.25);
-      enfPath.style.strokeDashoffset = L_ENF * (1 - pEnfDrive);
-      enfDots.forEach(function (d) {
+      c.hazard.style.opacity = pHazard;
+      c.enfWrap.style.opacity = 0.35 + 0.65 * pEnfWrap;
+      c.linkEnfMask.style.strokeDashoffset = c.L_LINK_ENF * (1 - pLinkEnf);
+      c.enfNode.style.opacity = clamp01((t - 8.15) / 0.25);
+      c.enfPath.style.strokeDashoffset = c.L_ENF * (1 - pEnfDrive);
+      c.enfDots.forEach(function (d) {
         var dt = parseFloat(d.getAttribute("data-t"));
         d.style.opacity = pEnfDrive >= dt ? 1 : 0;
       });
-      num4.style.opacity = clamp01((pEnfDrive - 0.6) / 0.2);
+      c.num4.style.opacity = clamp01((pEnfDrive - 0.6) / 0.2);
 
       var pEnfArrive = clamp01((t - 9.95) / 0.35);
       if (t >= 8.1 && t < 10.35) {
-        placeCarOnPath(carEnf, enfPath, L_ENF, pEnfDrive, clamp01((t - 8.1) / 0.15), pEnfArrive);
+        placeCarOnPath(c.carEnf, c.enfPath, c.L_ENF, pEnfDrive, clamp01((t - 8.1) / 0.15), pEnfArrive);
       } else {
-        carEnf.style.opacity = 0;
+        c.carEnf.style.opacity = 0;
       }
-      enfGoal.style.opacity = easeOut(pEnfArrive);
-      stage4.classList.toggle("is-pulsing", t >= 7.8 && t < 10.3);
+      c.enfGoal.style.opacity = easeOut(pEnfArrive);
+      c.stage4.classList.toggle("is-pulsing", t >= 7.8 && t < 10.3);
 
-      // Sync subtle card border with active phase
       if (t < 2.5) setActiveCard(0);
       else if (t < 5.0) setActiveCard(1);
       else if (t < 7.5) setActiveCard(2);
@@ -458,7 +495,6 @@
       }
     });
 
-    // Hovering / focusing any of the 3 step cards spotlights that stage
     stepCards.forEach(function (card, idx) {
       var stageNum = idx + 1;
       function enter() {
@@ -479,6 +515,13 @@
       card.addEventListener("focusin", enter);
       card.addEventListener("focusout", leave);
     });
+
+    if (mobileMQ && mobileMQ.addEventListener) {
+      mobileMQ.addEventListener("change", function () {
+        if (playing) render(elapsed);
+        else setStaticFull();
+      });
+    }
 
     if ("IntersectionObserver" in window) {
       var figObserver = new IntersectionObserver(function (entries) {

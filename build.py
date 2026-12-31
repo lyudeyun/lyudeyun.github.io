@@ -182,8 +182,11 @@ def render_about_block(b, where):
         figs = []
         for j, fig in enumerate(b["figures"]):
             require(fig, ["svg"], "%s figure #%d" % (where, j + 1))
+            svgs = inline_svg(fig["svg"], where)
+            if fig.get("svg_mobile"):
+                svgs += "\n" + inline_svg(fig["svg_mobile"], where)
             cap = "<figcaption>%s</figcaption>" % md(fig["caption"]) if fig.get("caption") else ""
-            figs.append('<figure class="diagram">%s%s</figure>' % (inline_svg(fig["svg"], where), cap))
+            figs.append('<figure class="diagram">%s%s</figure>' % (svgs, cap))
         return '<div class="diagrams cols-%d">\n%s\n</div>' % (len(figs), "\n".join(figs))
     if "steps" in b:
         cards = []

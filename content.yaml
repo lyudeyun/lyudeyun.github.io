@@ -70,6 +70,7 @@ about:
         such as aircraft and railways. Towards this goal, I work along four connected directions:
     - figures:
         - svg: assets/fig-story.svg
+          svg_mobile: assets/fig-story-mobile.svg
           caption: "A faulty decision (2) leads to a collision (1); design-time repair changes lane in time (3), and runtime enforcement intervenes with a safe fallback when a new hazard appears (4)."
     - steps:
         - title: Find
@@ -97,7 +98,7 @@ about:
 # ---------------------------------------------------------------------
 #  News — newest first. `new: true` shows the red NEW tag.
 #  `icon: trophy` (optional) adds a small icon.
-news_visible: 6        # how many items to show before "Show all"
+news_visible: 3        # how many items to show before "Show all"
 news:
   - date: 2026-12-31
     new: true
